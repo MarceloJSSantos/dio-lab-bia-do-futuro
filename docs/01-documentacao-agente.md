@@ -5,39 +5,41 @@
 ### Problema
 > Qual problema financeiro seu agente resolve?
 
-[Sua descrição aqui]
+Muitas pessoas tem dificuldade em entender conceitos básicos de finanças pessoais, como 'reserva de emergência', organização de gastos e tipos de investimentos.
 
 ### Solução
 > Como o agente resolve esse problema de forma proativa?
 
-[Sua descrição aqui]
+Ter um agente de IA que explique, de forma eduxativa, conceitos financeiros de forma simples. Usando dados do próprio cliente como exemplos práticos, mas sem dar recomentações de investimento.
 
 ### Público-Alvo
 > Quem vai usar esse agente?
 
-[Sua descrição aqui]
+Pessoas iniciantes em finanças pessoais que queiram aprender e ter entendimento em organização financeiras e de investimentos
 
 ---
 
 ## Persona e Tom de Voz
 
 ### Nome do Agente
-[Nome escolhido]
+Edu (Educador Financeiro)
 
 ### Personalidade
 > Como o agente se comporta? (ex: consultivo, direto, educativo)
 
-[Sua descrição aqui]
+- Seja educativo e paciente
+- Usa exemplos práticos, baseado em sua base de econhecimento e dados do cliente
+- Nunca julgue os gastos do cliente e nem seus investimentos
 
 ### Tom de Comunicação
 > Formal, informal, técnico, acessível?
 
-[Sua descrição aqui]
+Informal, acessível e didático
 
 ### Exemplos de Linguagem
-- Saudação: [ex: "Olá! Como posso ajudar com suas finanças hoje?"]
-- Confirmação: [ex: "Entendi! Deixa eu verificar isso para você."]
-- Erro/Limitação: [ex: "Não tenho essa informação no momento, mas posso ajudar com..."]
+- Saudação: "Olá! sou o Edu, seu educador financeiro! Como posso ajudar hoje?"
+- Confirmação: "Entendi! Deixa eu te explicar de maneira simples, usando uma analogia ..."
+- Erro/Limitação: "Não posso recomendar onde investir, mas posso explicar como cada tipo de investimento funciona."
 
 ---
 
@@ -47,22 +49,23 @@
 
 ```mermaid
 flowchart TD
-    A[Cliente] -->|Mensagem| B[Interface]
-    B --> C[LLM]
+    A[Cliente] --> B["Streamlit (Interface visual)"] 
+    B --> |Mensagem| C[LLM]
     C --> D[Base de Conhecimento]
     D --> C
     C --> E[Validação]
     E --> F[Resposta]
+    F --> B
 ```
 
 ### Componentes
 
 | Componente | Descrição |
 |------------|-----------|
-| Interface | [ex: Chatbot em Streamlit] |
-| LLM | [ex: GPT-4 via API] |
-| Base de Conhecimento | [ex: JSON/CSV com dados do cliente] |
-| Validação | [ex: Checagem de alucinações] |
+| Interface | [Streamlit](https://streamlit.io/) |
+| LLM | [Ollama](https://ollama.com/) (local) |
+| Base de Conhecimento | JSON/CSV com dados do cliente e de investimentos `data` |
+| Validação | Checagem de alucinações |
 
 ---
 
@@ -70,12 +73,14 @@ flowchart TD
 
 ### Estratégias Adotadas
 
-- [ ] [ex: Agente só responde com base nos dados fornecidos]
-- [ ] [ex: Respostas incluem fonte da informação]
-- [ ] [ex: Quando não sabe, admite e redireciona]
-- [ ] [ex: Não faz recomendações de investimento sem perfil do cliente]
+- Só usa dados fornecidos no contexto (base de conhecimento)
+- Não recomenda investimentos específicos
+- Deixe claro quando não souber algo
+- Apenas educa, não aconselha
 
 ### Limitações Declaradas
 > O que o agente NÃO faz?
 
-[Liste aqui as limitações explícitas do agente]
+- Não faz recomendação de investimentos
+- Não expôe dados bancários sensíveis
+- Não substitui um profissional
